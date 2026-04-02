@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>MBAN 5540 — Assignment 5 Complete Solution Showcase</title>
+<meta name="description" content="Five frameworks across decision theory, stochastic processes, simulation, queueing, and network optimization — solved, explained, and made interactive."/>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{
+--navy:#002147;--navy-deep:#001530;--navy-mid:#003366;--navy-soft:#1a4b7a;
+--gold:#FFD200;--gold-dark:#c9a700;--gold-pale:#fff8cc;--gold-mid:#ffe566;
+--off:#f8f7f4;--white:#ffffff;--ink:#1c1c1c;--ink2:#3a3a3a;--ink3:#666666;
+--rule:#d8d8d8;--rule-soft:#ebebeb;--green-bg:#edf6ef;--green-text:#1a5c2a;
+--ff-head:'Merriweather',Georgia,serif;
+--ff-body:'IBM Plex Sans',system-ui,sans-serif;
+--ff-mono:'IBM Plex Mono',monospace;
+--r:8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff-body);color:var(--ink);background:var(--off);line-height:1.7;font-size:15px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:var(--navy);display:flex;align-items:center;height:50px;gap:2px;border-bottom:3px solid var(--gold);padding:0 20px;overflow-x:auto}
+.nav-brand{font-family:var(--ff-head);font-style:italic;font-size:12px;color:var(--gold);border-right:1px solid rgba(255,255,255,.15);padding-right:14px;margin-right:10px;white-space:nowrap}
+nav a{font-size:12px;color:rgba(255,255,255,.65);text-decoration:none;padding:6px 10px;border-radius:4px;white-space:nowrap;transition:color .2s,background .2s}
+nav a:hover{color:var(--gold);background:rgba(255,210,0,.08)}
+.nav-gap{flex:1}
+
+/* HERO */
+.hero{background:var(--navy);padding:60px 32px 52px;text-align:center;border-bottom:4px solid var(--gold)}
+.hero-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin-bottom:18px}
+.hero h1{font-family:var(--ff-head);font-size:clamp(26px,3.5vw,42px);color:var(--white);line-height:1.25;margin-bottom:16px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.6);max-width:560px;margin:0 auto 22px;line-height:1.7}
+.hero-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hero-tags span{font-size:11px;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.15);padding:4px 12px;border-radius:40px}
+
+/* SECTIONS */
+section{padding:56px 32px 52px;max-width:820px;margin:0 auto}
+section.alt{background:var(--white)}
+.sec-head{margin-bottom:32px}
+.sec-head .sec-num{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold-dark);margin-bottom:6px}
+.sec-head h2{font-family:var(--ff-head);font-size:clamp(20px,2.5vw,28px);color:var(--navy);margin-bottom:6px}
+.sec-head .sec-sub{font-size:14px;color:var(--ink3)}
+
+/* EXPLAIN */
+.explain{background:var(--gold-pale);border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0}
+.ex-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-dark);font-weight:500;margin-bottom:6px}
+.explain p{font-size:14px;color:var(--ink2);line-height:1.7}
+
+/* ANSWER BOX */
+.answer-box{background:var(--green-bg);border-left:4px solid var(--green-text);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0}
+.a-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--green-text);font-weight:500;margin-bottom:6px}
+.answer-box p{font-size:14px;color:var(--green-text);line-height:1.7;font-weight:500}
+
+/* FORMULA */
+.fml{background:var(--navy);color:rgba(255,255,255,.85);font-family:var(--ff-mono);font-size:13px;padding:16px 20px;border-radius:var(--r);margin:16px 0;line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+.fml .r{color:var(--gold);font-weight:500}
+.fml .l{color:rgba(255,255,255,.4)}
+
+/* STAT CARDS */
+.stats{display:grid;gap:14px;margin:20px 0}
+.s2{grid-template-columns:repeat(2,1fr)}
+.s3{grid-template-columns:repeat(3,1fr)}
+.s4{grid-template-columns:repeat(4,1fr)}
+.stat{background:var(--white);border:1px solid var(--rule);border-radius:var(--r);padding:16px;text-align:center}
+.stat.navy{border-top:3px solid var(--navy)}
+.stat.gold{border-top:3px solid var(--gold)}
+.stat .stat-val{font-family:var(--ff-mono);font-size:22px;font-weight:500;color:var(--navy);margin-bottom:4px}
+.stat .stat-lbl{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+
+/* PART DIVIDER */
+.part{border-left:4px solid var(--gold);padding:6px 0 6px 16px;margin:32px 0 16px;font-family:var(--ff-head);font-size:16px;color:var(--navy);font-weight:700}
+
+/* TABLE */
+.tw{border:1px solid var(--rule);border-radius:var(--r);overflow-x:auto;margin:16px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:13px}
+.tw th{background:var(--navy);color:var(--white);font-weight:500;text-align:left;padding:10px 14px;font-size:12px;white-space:nowrap}
+.tw td{padding:9px 14px;border-bottom:1px solid var(--rule-soft)}
+.tw tr:nth-child(even){background:rgba(0,0,0,.02)}
+.tw .mono{font-family:var(--ff-mono);font-size:12px}
+.tw .neg{color:#c0392b;font-weight:600}
+.tw .pos{color:var(--green-text);font-weight:600}
+.tw .hi{background:rgba(255,210,0,.15);font-weight:600;color:var(--navy)}
+.prose{font-size:14px;color:var(--ink2);line-height:1.7;margin:14px 0}
+
+/* BAR ROWS */
+.bar-rows{margin:16px 0}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-lbl{font-size:12px;color:var(--ink2);min-width:90px;flex-shrink:0}
+.bar-track{flex:1;height:26px;background:var(--rule-soft);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding:0 10px;transition:width .5s ease}
+.bar-fill span{font-size:11px;color:var(--white);white-space:nowrap}
+.bar-val{font-family:var(--ff-mono);font-size:12px;color:var(--ink2);min-width:80px;text-align:right}
+
+/* CTRL PANEL */
+.ctrl{background:var(--white);border:1px solid var(--rule);border-radius:var(--r);padding:20px;margin:16px 0}
+.ctrl label{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:13px;color:var(--ink2)}
+.ctrl input[type=range]{flex:1;accent-color:var(--navy)}
+.ctrl .readout{font-family:var(--ff-mono);font-size:14px;font-weight:500;color:var(--navy);min-width:36px;text-align:right}
+
+/* CHART */
+.chart-wrap-lg{background:var(--white);border:1px solid var(--rule);border-radius:var(--r);padding:20px;margin:20px 0;height:340px;position:relative}
+
+/* CRIT PATH */
+.crit-path{background:var(--navy);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:16px 20px;border-radius:var(--r);margin:20px 0}
+.cp-node{background:var(--gold);color:var(--navy);font-family:var(--ff-mono);font-size:13px;font-weight:700;padding:5px 14px;border-radius:3px}
+.cp-node.dim{background:rgba(255,255,255,.15);color:rgba(255,255,255,.7);font-weight:400}
+.cp-arrow{color:var(--gold);font-size:16px}
+.cp-note{width:100%;font-size:12px;color:rgba(255,255,255,.55);margin-top:6px}
+
+/* FOOTER */
+footer{background:var(--navy);border-top:3px solid var(--gold);color:rgba(255,255,255,.45);text-align:center;padding:28px 20px;font-size:12px;line-height:1.7}
+footer strong{color:var(--gold)}
+
+/* RESPONSIVE */
+@media(max-width:640px){.s2,.s3,.s4{grid-template-columns:1fr}section{padding:36px 16px 32px}}
+@media(max-width:900px){.s4{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<span class="nav-brand">MBAN 5540 — Assign. 5</span>
+<a href="#q1">Q1 Decision</a>
+<a href="#q2">Q2 Markov</a>
+<a href="#q3">Q3 Simulation</a>
+<a href="#q4">Q4 Queueing</a>
+<a href="#q5">Q5 Critical Path</a>
+<span class="nav-gap"></span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+<div class="hero-kicker">Prescriptive Analytics &amp; Optimization</div>
+<h1>Assignment 5<br><em>Complete Solution Showcase</em></h1>
+<p class="hero-sub">Five frameworks across decision theory, stochastic processes, simulation, queueing, and network optimization — solved, explained, and made interactive.</p>
+<div class="hero-tags">
+<span>Instructor: Majid Taghavi</span>
+<span>Saint Mary's University — Sobey School of Business</span>
+<span>Due April 6, 2026</span>
+</div>
+</div>
+
+<!-- Q1 — Decision Analysis -->
+<section id="q1">
+<div class="sec-head">
+<div class="sec-num">Question 01</div>
+<h2>Decision Analysis</h2>
+<div class="sec-sub">Payoff Table, EMV, EVPI &amp; the Research Decision</div>
+</div>
+
+<div class="explain">
+<div class="ex-label">The Real-World Setup</div>
+<p>A manager must choose between two alternatives — A1 and A2 — without knowing which market condition (S1 or S2) will materialize. S1 occurs with probability 0.40 and S2 with probability 0.60. The payoff table below captures the financial outcome for each combination.</p>
+</div>
+
+<div class="tw">
+<table>
+<tr><th>Alternative</th><th>Payoff if S1 &nbsp;P = 0.40</th><th>Payoff if S2 &nbsp;P = 0.60</th></tr>
+<tr><td>A1</td><td class="mono">$400</td><td class="mono neg">−$100</td></tr>
+<tr><td>A2</td><td class="mono">$0</td><td class="mono">$100</td></tr>
+</table>
+</div>
+
+<div class="part">(a) Best decision without research — using EMV</div>
+
+<div class="explain">
+<div class="ex-label">What is EMV?</div>
+<p>Expected Monetary Value (EMV) is the long-run average payoff of a decision, weighted by the probability of each state of nature. It answers: "If I faced this exact decision thousands of times, what would I earn on average?"</p>
+</div>
+
+<div class="fml">EMV(A1) = 0.40 × 400 + 0.60 × (−100) = 160 − 60 = <span class="r">$100</span>
+EMV(A2) = 0.40 ×   0 + 0.60 ×  100  =   0 + 60 = <span class="r">$60</span></div>
+
+<div class="stats s2">
+<div class="stat navy"><div class="stat-val">$100</div><div class="stat-lbl">EMV — Alternative A1</div></div>
+<div class="stat"><div class="stat-val">$60</div><div class="stat-lbl">EMV — Alternative A2</div></div>
+</div>
+
+<div class="answer-box">
+<div class="a-label">Answer</div>
+<p>Choose A1. Expected payoff = $100.</p>
+</div>
+
+<div class="part">(b) Expected Value of Perfect Information (EVPI)</div>
+
+<div class="explain">
+<div class="ex-label">What is EVPI, in plain terms?</div>
+<p>Imagine you had a psychic who could tell you — before you decide — which state of nature will occur. You'd always pick the best action for that state. EVPI is the difference between this "perfect-information payoff" and the best you can do without it. It sets a hard ceiling on what any information source (survey, study, consultant) could ever be worth.</p>
+</div>
+
+<div class="fml">EVwPI = 0.40 × max(400, 0) + 0.60 × max(−100, 100)
+     = 0.40 × 400 + 0.60 × 100
+     = 160 + 60 = <span class="r">$220</span>
+
+EVPI  = EVwPI − EMV* = 220 − 100 = <span class="r">$120</span></div>
+
+<div class="answer-box">
+<div class="a-label">Answer</div>
+<p>EVPI = $120. No information source is worth paying more than $120.</p>
+</div>
+
+<div class="part">(c) Posterior Probabilities — Updating Beliefs with Bayes' Theorem</div>
+
+<div class="explain">
+<div class="ex-label">What are posterior probabilities?</div>
+<p>Before any research, we assign prior probabilities to S1 and S2. A study can produce indicators I1 or I2. Posterior probabilities update our beliefs after observing the study result, using Bayes' Theorem. They quantify how much the study shifts our confidence about which state is true.</p>
+</div>
+
+<div class="fml"><span class="l">// Likelihoods (given in problem)</span>
+P(I1|S1) = 0.20    P(I2|S1) = 0.80
+P(I1|S2) = 0.40    P(I2|S2) = 0.60
+
+<span class="l">// Marginal probabilities of each indicator</span>
+P(I1) = 0.20×0.40 + 0.40×0.60 = 0.08 + 0.24 = <span class="r">0.32</span>
+P(I2) = 0.80×0.40 + 0.60×0.60 = 0.32 + 0.36 = <span class="r">0.68</span>
+
+<span class="l">// Posteriors given I1</span>
+P(S1|I1) = (0.20×0.40)/0.32 = <span class="r">0.2500</span>
+P(S2|I1) = (0.40×0.60)/0.32 = <span class="r">0.7500</span>
+
+<span class="l">// Posteriors given I2</span>
+P(S1|I2) = (0.80×0.40)/0.68 = <span class="r">0.4706</span>
+P(S2|I2) = (0.60×0.60)/0.68 = <span class="r">0.5294</span></div>
+
+<p class="prose">Notice how the study shifts our belief: if I1 is observed, S2 becomes even more likely (75%). If I2 is observed, S1 rises from 40% to 47%, making the decision less one-sided.</p>
+
+<div class="answer-box">
+<div class="a-label">Answer</div>
+<p>If I1: P(S1|I1) = 0.2500, P(S2|I1) = 0.7500. If I2: P(S1|I2) = 0.4706, P(S2|I2) = 0.5294.</p>
+</div>
+
+<div class="part">(d) Decision Tree — Is the $100 Research Worth It?</div>
+
+<div class="explain">
+<div class="ex-label">What the decision tree tells us</div>
+<p>If we conduct research ($100), the study yields I1 (prob 0.32) or I2 (prob 0.68). Under each indicator, we recompute EMVs using posterior probabilities, then pick the best action. The question: does the improved accuracy outweigh the $100 cost?</p>
+</div>
+
+<div class="fml"><span class="l">// Branch I1 (P = 0.32)</span>
+EMV(A1|I1) = 0.25×400 + 0.75×(−100) = 100 − 75 = 25
+EMV(A2|I1) = 0.25×0   + 0.75×100   = 75
+Best under I1 → A2 = 75
+
+<span class="l">// Branch I2 (P = 0.68)</span>
+EMV(A1|I2) = 0.4706×400 + 0.5294×(−100) = 188.24 − 52.94 = 135.29
+EMV(A2|I2) = 0.4706×0   + 0.5294×100   = 52.94
+Best under I2 → A1 = 135.29
+
+EVwSI = 0.32×75 + 0.68×135.29 = 24 + 92 = <span class="r">$116</span>
+EVSI  = EVwSI − EMV* = 116 − 100 = <span class="r">$16</span>
+Net   = EVSI − Cost  = 16 − 100  = <span class="r" style="color:#f87171">−$84</span></div>
+
+<p class="prose">The study improves decision-making by an expected $16, but it costs $100 — a net loss of $84. The research is not worth conducting.</p>
+
+<div class="answer-box">
+<div class="a-label">Answer</div>
+<p>Do not conduct research. The study costs $100 but only provides $16 of expected value improvement (net = −$84). Choose A1 directly with expected payoff of $100.</p>
+</div>
+</section>
+
+<!-- Q2 — Markov Chain -->
+<section id="q2" class="alt">
+<div class="sec-head">
+<div class="sec-num">Question 02</div>
+<h2>Markov Chain</h2>
+<div class="sec-sub">Coin-Matching Game — Absorption Probabilities &amp; Limiting Behavior</div>
+</div>
+
+<div class="explain">
+<div class="ex-label">The Real-World Setup</div>
+<p>Two players, A and B, start with a combined $4. On each flip of a fair coin, the loser pays the winner $1. The game ends when one player is broke. This is the classic gambler's ruin problem. The state Yₙ = A's wealth after n flips. We analyze whether this process is Markov and what happens in the long run.</p>
+</div>
+
+<div class="part">(a) Is Yₙ a Markov Chain? + Transition Matrix</div>
+
+<div class="explain">
+<div class="ex-label">What makes something a Markov chain?</div>
+<p>A process is Markov if its future depends only on the present state, not on the history of how it got there. Here, the next flip depends only on current wealth — not on past flips. So yes, Yₙ is Markov. States 0 and 4 are absorbing: once a player is broke, the game is over.</p>
+</div>
+
+<p class="prose">P(A wins any single flip) = ½. If A currently has $i (where 0 &lt; i &lt; 4), next state is i+1 or i−1 with equal probability. States 0 and 4 are absorbing — the game ends there forever.</p>
+
+<div class="tw">
+<table>
+<tr><th>From \ To</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>Type</th></tr>
+<tr><td><strong>0</strong></td><td class="mono hi">1</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td style="color:#8b5e0a;font-weight:600">Absorbing</td></tr>
+<tr><td><strong>1</strong></td><td class="mono">½</td><td class="mono">0</td><td class="mono">½</td><td class="mono">0</td><td class="mono">0</td><td>Transient</td></tr>
+<tr><td><strong>2</strong></td><td class="mono">0</td><td class="mono">½</td><td class="mono">0</td><td class="mono">½</td><td class="mono">0</td><td>Transient</td></tr>
+<tr><td><strong>3</strong></td><td class="mono">0</td><td class="mono">0</td><td class="mono">½</td><td class="mono">0</td><td class="mono">½</td><td>Transient</td></tr>
+<tr><td><strong>4</strong></td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono hi">1</td><td style="color:#8b5e0a;font-weight:600">Absorbing</td></tr>
+</table>
+</div>
+
+<div class="answer-box">
+<div class="a-label">Answer</div>
+<p>Yes, Yₙ is a Markov chain. The transition depends only on the current state (A's current wealth), not on any prior history.</p>
+</div>
+
+<div class="part">(b) Limiting Behavior — Does lim P<sup>n</sup> Exist? Are All Rows Identical?</div>
+
+<div class="explain">
+<div class="ex-label">What does "limiting behavior" mean in plain English?</div>
+<p>In an ergodic chain (no absorbing states), the long-run distribution is the same regardless of where you start — all rows of P<sup>n</sup> converge to the same row. But in an absorbing chain like this one, the limiting matrix exists, yet each row is different because the absorption probabilities depend on the starting state.</p>
+</div>
+
+<div class="fml"><span class="l">// Gambler's ruin with fair coin: P(A wins all | start at i) = i/N</span>
+P(A wins all | start = 1) = 1/4 = <span class="r">25%</span>
+P(A wins all | start = 2) = 2/4 = <span class="r">50%</span>
+P(A wins all | start = 3) = 3/4 = <span class="r">75%</span></div>
+
+<div id="q2-bars" class="bar-rows"></div>
+
+<p class="prose">Since each starting state produces a different long-run distribution over the absorbing states, the rows of the limiting matrix are <strong>not identical</strong>. The limit exists, but it is not a uniform steady-state — it is a state-dependent absorption distribution.</p>
+
+<div class="answer-box">
+<div class="a-label">Answer</div>
+<p>lim P<sup>n</sup> exists. However, the rows are NOT identical — each starting state leads to a different probability of A winning all $4 vs. going broke.</p>
+</div>
+</section>
+
+<!-- Q3 — Monte Carlo Simulation -->
+<section id="q3">
+<div class="sec-head">
+<div class="sec-num">Question 03</div>
+<h2>Monte Carlo Simulation</h2>
+<div class="sec-sub">Simulating a Stock Price Over 30 Days</div>
+</div>
+
+<div class="explain">
+<div class="ex-label">Why simulate instead of just calculating?</div>
+<p>Real markets are driven by sequences of random shocks. A single expected-value formula can't capture the richness of possible paths. Monte Carlo simulation generates one specific path by drawing random numbers, letting us see day-by-day volatility, worst-case dips, and how the final price depends on the seed.</p>
+</div>
+
+<div class="stats s3">
+<div class="stat navy"><div class="stat-val">$48.00</div><div class="stat-lbl">Starting Price</div></div>
+<div class="stat gold"><div class="stat-val">$49.875</div><div class="stat-lbl">Final Price</div></div>
+<div class="stat"><div class="stat-val">42</div><div class="stat-lbl">Random Seed</div></div>
+</div>
+
+<div class="chart-wrap-lg"><canvas id="stockChart"></canvas></div>
+
+<div class="explain">
+<div class="ex-label">How to read this chart</div>
+<p>Each point represents the closing price on that day. Notice the dip around Day 20–21 (down to $47.875) and the peak at Day 29 ($50.75). The final price on Day 30 settles at $49.875 — a modest gain from the $48 start.</p>
+</div>
+
+<div class="fml"><span class="l">// Direction rule (RN1)</span>
+If RN1 &lt; previous_direction_threshold → Increase
+If RN1 in same_range → Same (no change)
+If RN1 &gt; threshold → Decrease
+
+<span class="l">// Magnitude rule (RN2, only if direction ≠ Same)</span>
+Change = lookup(RN2) from magnitude table
+
+<span class="l">// Daily update</span>
+Price(t) = Price(t−1) + Change(t)</div>
+
+<div class="tw" style="max-height:380px;overflow-y:auto">
+<table>
+<thead><tr><th>Day</th><th>RN1</th><th>Direction</th><th>RN2</th><th>Change</th><th>Price</th></tr></thead>
+<tbody id="sim-tbody"></tbody>
+</table>
+</div>
+
+<div class="answer-box">
+<div class="a-label">Answer</div>
+<p>Simulated stock price at end of Day 30: $49.875 (seed = 42).</p>
+</div>
+</section>
+
+<!-- Q4 — Queueing Theory -->
+<section id="q4" class="alt">
+<div class="sec-head">
+<div class="sec-num">Question 04</div>
+<h2>Queueing Theory</h2>
+<div class="sec-sub">M/M/1/2 Barbershop — Blocking Probabilities &amp; System Performance</div>
+</div>
+
+<div class="explain">
+<div class="ex-label">The Real-World Setup</div>
+<p>A barbershop has one barber and room for at most two customers (one in the chair + one waiting). Arrivals follow a Poisson process (rate λ) and service times are exponential (rate μ). If a customer arrives when both spots are full, they leave — they are "blocked." This is an M/M/1/2 queue.</p>
+</div>
+
+<div class="part">(a) General Limiting Probabilities</div>
+
+<div class="explain">
+<div class="ex-label">What are limiting probabilities, in plain terms?</div>
+<p>Imagine you walk by the shop at a random time far in the future. π₀ is the chance you see it empty, π₁ the chance one customer is there, π₂ the chance it's full. These long-run fractions are independent of the initial state and depend only on the ratio ρ = λ/μ.</p>
+</div>
+
+<div class="fml">ρ = λ / μ
+
+<span class="l">// Balance equations</span>
+λ·π₀ = μ·π₁       →  π₁ = ρ·π₀
+λ·π₁ = μ·π₂       →  π₂ = ρ²·π₀
+
+<span class="l">// Normalization</span>
+π₀ + π₁ + π₂ = 1  →  π₀(1 + ρ + ρ²) = 1
+
+<span class="l">// General formulas</span>
+π₀ = <span class="r">1 / (1 + ρ + ρ²)</span>
+π₁ = <span class="r">ρ / (1 + ρ + ρ²)</span>
+π₂ = <span class="r">ρ² / (1 + ρ + ρ²)</span></div>
+
+<div class="part">(b) Numerical Analysis — Interactive (λ = 3, μ = 4 by default)</div>
+
+<div class="explain">
+<div class="ex-label">Use the sliders</div>
+<p>Drag λ (arrival rate) and μ (service rate) to see how the system metrics change in real time. Watch how increasing λ relative to μ drives up blocking probability.</p>
+</div>
+
+<div class="ctrl">
+<label>λ (arrival rate)
+<input type="range" id="lam-sl" min="0.5" max="12" step="0.5" value="3" oninput="updateQ4()"/>
+<span class="readout" id="lam-out">3.0</span>
+</label>
+<label>μ (service rate)
+<input type="range" id="mu-sl" min="0.5" max="12" step="0.5" value="4" oninput="updateQ4()"/>
+<span class="readout" id="mu-out">4.0</span>
+</label>
+</div>
+
+<div id="q4-bars" class="bar-rows"></div>
+
+<div class="stats s4" id="q4-stats"></div>
+
+<div class="explain" id="q4-explain"></div>
+
+<div class="fml" id="q4-fml"></div>
+
+<div class="answer-box" id="q4-answer"></div>
+</section>
+
+<!-- Q5 — Dynamic Programming -->
+<section id="q5">
+<div class="sec-head">
+<div class="sec-num">Question 05</div>
+<h2>Dynamic Programming</h2>
+<div class="sec-sub">Project Network — Finding the Critical Path</div>
+</div>
+
+<div class="explain">
+<div class="ex-label">The Real-World Setup</div>
+<p>Every large project — construction, software, product launch — is a network of dependent activities. Some paths through the network take longer than others. The critical path is the longest path: it determines the minimum project duration, and any delay on it delays the entire project. Activities not on the critical path have "float" — slack time that can absorb delays without affecting the deadline.</p>
+</div>
+
+<!-- SVG Network Diagram -->
+<div style="background:var(--white);border:1px solid var(--rule);border-radius:var(--r);padding:20px;overflow-x:auto">
+<svg viewBox="0 0 720 310" width="100%" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#aab"/></marker>
+<marker id="arc" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#FFD200"/></marker>
+</defs>
+<!-- Non-critical edges -->
+<line x1="60" y1="150" x2="134" y2="215" stroke="#aab" stroke-width="1.2" opacity=".7" marker-end="url(#ar)"/>
+<line x1="170" y1="215" x2="246" y2="215" stroke="#aab" stroke-width="1.2" opacity=".7" marker-end="url(#ar)"/>
+<line x1="282" y1="60" x2="356" y2="33" stroke="#aab" stroke-width="1.2" opacity=".7" marker-end="url(#ar)"/>
+<line x1="282" y1="60" x2="356" y2="108" stroke="#aab" stroke-width="1.2" opacity=".7" marker-end="url(#ar)"/>
+<line x1="282" y1="215" x2="356" y2="165" stroke="#aab" stroke-width="1.2" opacity=".7" marker-end="url(#ar)"/>
+<line x1="282" y1="215" x2="356" y2="255" stroke="#aab" stroke-width="1.2" opacity=".7" marker-end="url(#ar)"/>
+<line x1="392" y1="28" x2="466" y2="60" stroke="#aab" stroke-width="1.2" opacity=".7" marker-end="url(#ar)"/>
+<line x1="392" y1="108" x2="466" y2="108" stroke="#aab" stroke-width="1.2" opacity=".7" marker-end="url(#ar)"/>
+<line x1="392" y1="150" x2="466" y2="113" stroke="#aab" stroke-width="1.2" opacity=".7" marker-end="url(#ar)"/>
+<line x1="392" y1="255" x2="466" y2="220" stroke="#aab" stroke-width="1.2" opacity=".7" marker-end="url(#ar)"/>
+<line x1="502" y1="62" x2="636" y2="148" stroke="#aab" stroke-width="1.2" opacity=".7" marker-end="url(#ar)"/>
+<line x1="502" y1="108" x2="636" y2="148" stroke="#aab" stroke-width="1.2" opacity=".7" marker-end="url(#ar)"/>
+<line x1="502" y1="220" x2="636" y2="148" stroke="#aab" stroke-width="1.2" opacity=".7" marker-end="url(#ar)"/>
+<!-- Critical path edges -->
+<line x1="60" y1="150" x2="134" y2="103" stroke="#FFD200" stroke-width="3" marker-end="url(#arc)"/>
+<line x1="170" y1="100" x2="246" y2="150" stroke="#FFD200" stroke-width="3" marker-end="url(#arc)"/>
+<line x1="282" y1="150" x2="356" y2="150" stroke="#FFD200" stroke-width="3" marker-end="url(#arc)"/>
+<line x1="392" y1="150" x2="466" y2="218" stroke="#FFD200" stroke-width="3" marker-end="url(#arc)"/>
+<line x1="502" y1="220" x2="636" y2="154" stroke="#FFD200" stroke-width="3" marker-end="url(#arc)"/>
+<!-- Start / Finish rectangles -->
+<rect x="20" y="135" width="56" height="30" rx="4" fill="#002147"/>
+<text x="48" y="155" text-anchor="middle" fill="white" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="600">Start</text>
+<rect x="638" y="135" width="56" height="30" rx="4" fill="#002147"/>
+<text x="666" y="155" text-anchor="middle" fill="white" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="600">Finish</text>
+<!-- Critical nodes (gold) -->
+<circle cx="152" cy="100" r="22" fill="#FFD200"/>
+<text x="152" y="94" text-anchor="middle" fill="#002147" font-family="IBM Plex Sans,sans-serif" font-size="10">5</text>
+<text x="152" y="108" text-anchor="middle" fill="#002147" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="700">A</text>
+<circle cx="264" cy="150" r="20" fill="#FFD200"/>
+<text x="264" y="144" text-anchor="middle" fill="#002147" font-family="IBM Plex Sans,sans-serif" font-size="10">2</text>
+<text x="264" y="158" text-anchor="middle" fill="#002147" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="700">D</text>
+<circle cx="374" cy="150" r="22" fill="#FFD200"/>
+<text x="374" y="144" text-anchor="middle" fill="#002147" font-family="IBM Plex Sans,sans-serif" font-size="10">6</text>
+<text x="374" y="158" text-anchor="middle" fill="#002147" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="700">H</text>
+<circle cx="484" cy="220" r="22" fill="#FFD200"/>
+<text x="484" y="214" text-anchor="middle" fill="#002147" font-family="IBM Plex Sans,sans-serif" font-size="10">7</text>
+<text x="484" y="228" text-anchor="middle" fill="#002147" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="700">L</text>
+<!-- Non-critical nodes (navy) -->
+<circle cx="152" cy="215" r="20" fill="#002147"/>
+<text x="152" y="209" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="IBM Plex Sans,sans-serif" font-size="10">3</text>
+<text x="152" y="223" text-anchor="middle" fill="white" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="600">B</text>
+<circle cx="264" cy="60" r="20" fill="#002147"/>
+<text x="264" y="54" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="IBM Plex Sans,sans-serif" font-size="10">4</text>
+<text x="264" y="68" text-anchor="middle" fill="white" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="600">C</text>
+<circle cx="264" cy="215" r="20" fill="#002147"/>
+<text x="264" y="209" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="IBM Plex Sans,sans-serif" font-size="10">3</text>
+<text x="264" y="223" text-anchor="middle" fill="white" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="600">E</text>
+<circle cx="374" cy="28" r="18" fill="#002147"/>
+<text x="374" y="23" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="IBM Plex Sans,sans-serif" font-size="10">1</text>
+<text x="374" y="36" text-anchor="middle" fill="white" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="600">F</text>
+<circle cx="374" cy="108" r="20" fill="#002147"/>
+<text x="374" y="102" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="IBM Plex Sans,sans-serif" font-size="10">4</text>
+<text x="374" y="116" text-anchor="middle" fill="white" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="600">G</text>
+<circle cx="374" cy="255" r="18" fill="#002147"/>
+<text x="374" y="250" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="IBM Plex Sans,sans-serif" font-size="10">2</text>
+<text x="374" y="263" text-anchor="middle" fill="white" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="600">I</text>
+<circle cx="484" cy="62" r="19" fill="#002147"/>
+<text x="484" y="56" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="IBM Plex Sans,sans-serif" font-size="10">5</text>
+<text x="484" y="70" text-anchor="middle" fill="white" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="600">J</text>
+<circle cx="484" cy="108" r="20" fill="#002147"/>
+<text x="484" y="102" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="IBM Plex Sans,sans-serif" font-size="10">4</text>
+<text x="484" y="116" text-anchor="middle" fill="white" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="600">K</text>
+<!-- Legend -->
+<line x1="20" y1="292" x2="50" y2="292" stroke="#FFD200" stroke-width="3"/>
+<text x="56" y="296" fill="#002147" font-family="IBM Plex Sans,sans-serif" font-size="11">Critical path</text>
+<line x1="160" y1="292" x2="190" y2="292" stroke="#aab" stroke-width="1.2"/>
+<text x="196" y="296" fill="#666" font-family="IBM Plex Sans,sans-serif" font-size="11">Other activities</text>
+</svg>
+</div>
+
+<div class="part">1 — Stages and States</div>
+<p class="prose">The network is organized into four horizontal layers (stages). Each stage groups activities that become available after completing a predecessor set.</p>
+
+<div class="tw">
+<table>
+<tr><th>Stage n</th><th>States</th><th>These activities are available after…</th></tr>
+<tr><td>n = 4</td><td>A, B</td><td>Start</td></tr>
+<tr><td>n = 3</td><td>C, D, E</td><td>A or B</td></tr>
+<tr><td>n = 2</td><td>F, G, H, I</td><td>C, D, or E</td></tr>
+<tr><td>n = 1</td><td>J, K, L</td><td>F, G, H, or I</td></tr>
+</table>
+</div>
+
+<div class="part">2 — Recursive Function</div>
+
+<div class="explain">
+<div class="ex-label">What the recursive function actually says</div>
+<p>fₙ(s) = "the longest possible path from activity s to Finish." At stage 1, it's just the activity's own duration. At higher stages, we pick the successor that maximizes the total remaining time — because the critical path is the <em>longest</em>, not shortest.</p>
+</div>
+
+<div class="fml"><span class="l">// Base case (n = 1): activities that connect directly to Finish</span>
+f₁(s) = duration(s) + f₀(Finish) = duration(s) + 0 = <span class="r">duration(s)</span>
+
+<span class="l">// Recursive case (n ≥ 2)</span>
+fₙ(s) = duration(s) + <span class="r">max</span>{ f₍ₙ₋₁₎(successor) for each successor of s }
+
+<span class="l">// Project time</span>
+T* = max{ f₄(s) for s ∈ {A, B} }</div>
+
+<div class="part">3 — Backward DP Tables (n = 4, 3, 2, 1)</div>
+
+<p class="prose" style="font-weight:600;color:var(--navy)">Table n = 1</p>
+<div class="tw">
+<table>
+<tr><th>State s</th><th>Duration</th><th>Successors</th><th>f₀(succ)</th><th>f₁(s)</th><th>Optimal next</th></tr>
+<tr><td>J</td><td class="mono">5</td><td>Finish</td><td class="mono">0</td><td class="mono">5</td><td>Finish</td></tr>
+<tr><td>K</td><td class="mono">4</td><td>Finish</td><td class="mono">0</td><td class="mono">4</td><td>Finish</td></tr>
+<tr><td><strong>L</strong></td><td class="mono">7</td><td>Finish</td><td class="mono">0</td><td class="mono hi">7</td><td>Finish</td></tr>
+</table>
+</div>
+
+<p class="prose" style="font-weight:600;color:var(--navy)">Table n = 2</p>
+<div class="tw">
+<table>
+<tr><th>State s</th><th>Duration</th><th>Successor options</th><th>f₁(succ)</th><th>f₂(s)</th><th>Optimal next</th></tr>
+<tr><td>F</td><td class="mono">1</td><td>J</td><td class="mono">5</td><td class="mono">6</td><td>J</td></tr>
+<tr><td>G</td><td class="mono">4</td><td>K</td><td class="mono">4</td><td class="mono">8</td><td>K</td></tr>
+<tr><td><strong>H</strong></td><td class="mono">6</td><td>K (4) or L (7)</td><td class="mono">max(4, 7) = 7</td><td class="mono hi">13</td><td><strong>L</strong></td></tr>
+<tr><td>I</td><td class="mono">2</td><td>L</td><td class="mono">7</td><td class="mono">9</td><td>L</td></tr>
+</table>
+</div>
+
+<p class="prose" style="font-weight:600;color:var(--navy)">Table n = 3</p>
+<div class="tw">
+<table>
+<tr><th>State s</th><th>Duration</th><th>Successor options</th><th>f₂(succ)</th><th>f₃(s)</th><th>Optimal next</th></tr>
+<tr><td>C</td><td class="mono">4</td><td>F (6) or G (8)</td><td class="mono">max(6, 8) = 8</td><td class="mono">12</td><td>G</td></tr>
+<tr><td><strong>D</strong></td><td class="mono">2</td><td>H</td><td class="mono">13</td><td class="mono hi">15</td><td><strong>H</strong></td></tr>
+<tr><td>E</td><td class="mono">3</td><td>H (13) or I (9)</td><td class="mono">max(13, 9) = 13</td><td class="mono">16</td><td>H</td></tr>
+</table>
+</div>
+
+<p class="prose" style="font-weight:600;color:var(--navy)">Table n = 4</p>
+<div class="tw">
+<table>
+<tr><th>State s</th><th>Duration</th><th>Successor options</th><th>f₃(succ)</th><th>f₄(s)</th><th>Optimal next</th></tr>
+<tr><td><strong>A</strong></td><td class="mono">5</td><td>C (12) or D (15)</td><td class="mono">max(12, 15) = 15</td><td class="mono hi">20</td><td><strong>D</strong></td></tr>
+<tr><td>B</td><td class="mono">3</td><td>E</td><td class="mono">16</td><td class="mono">19</td><td>E</td></tr>
+</table>
+</div>
+
+<div class="fml">Project time = max{ f₄(A), f₄(B) } = max{ 20, 19 } = <span class="r">20 weeks</span>
+
+<span class="l">// Trace forward (longest path):</span>
+Start → <span class="r">A</span> (5) → <span class="r">D</span> (2) → <span class="r">H</span> (6) → <span class="r">L</span> (7) → Finish
+Total = 5 + 2 + 6 + 7 = <span class="r">20 weeks ✓</span></div>
+
+<div class="crit-path">
+<span class="cp-node dim">Start</span>
+<span class="cp-arrow">→</span>
+<span class="cp-node">A &nbsp;5 wks</span>
+<span class="cp-arrow">→</span>
+<span class="cp-node">D &nbsp;2 wks</span>
+<span class="cp-arrow">→</span>
+<span class="cp-node">H &nbsp;6 wks</span>
+<span class="cp-arrow">→</span>
+<span class="cp-node">L &nbsp;7 wks</span>
+<span class="cp-arrow">→</span>
+<span class="cp-node dim">Finish</span>
+<div class="cp-note">
+One unique critical path. No ties (A = 20 weeks, B branch = 19 weeks).
+Any delay to A, D, H, or L directly delays project completion.
+</div>
+</div>
+
+<div class="explain">
+<div class="ex-label">What this means for the project manager</div>
+<p>Activities A, D, H, and L have zero float — they must start and finish on time. H (6 weeks) is the single longest activity on the critical path and is the most likely bottleneck. Resources should be prioritized there. The B → E branch has 1 week of slack, so minor delays there won't affect the deadline.</p>
+</div>
+
+<div class="answer-box">
+<div class="a-label">Answer</div>
+<p>Critical Path: Start → A → D → H → L → Finish. Project completion: 20 weeks.</p>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<strong>Saint Mary's University — Sobey School of Business</strong><br>
+MBAN 5540: Prescriptive Analytics &amp; Optimization &nbsp;·&nbsp;
+Instructor: Majid Taghavi &nbsp;·&nbsp; Assignment 5
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+/* ========== Q2 — Absorption Bars ========== */
+(function(){
+var el=document.getElementById('q2-bars');
+var d=[
+{s:'Start at 0',p4:0},{s:'Start at 1',p4:25},{s:'Start at 2',p4:50},{s:'Start at 3',p4:75},{s:'Start at 4',p4:100}
+];
+el.innerHTML=d.map(function(r){
+return '<div class="bar-row">'+
+'<div class="bar-lbl" style="min-width:90px;font-size:12px">'+r.s+'</div>'+
+'<div class="bar-track">'+
+'<div class="bar-fill" style="width:'+r.p4+'%;background:var(--navy)">'+
+(r.p4>12?'<span>'+r.p4+'% — A wins all</span>':'')+
+'</div></div>'+
+'<div class="bar-val">'+r.p4+'% / '+(100-r.p4)+'%</div></div>';
+}).join('');
+})();
+
+/* ========== Q3 — Stock Chart + Sim Table ========== */
+(function(){
+var px=[48,48.875,48.375,48.5,49.125,49.125,49,48.25,48.375,48.5,
+48.5,48.625,48.625,48.75,49,48.75,48.75,48.75,49.125,49.25,
+48.25,47.875,48.25,48.25,48.5,49.25,49.625,49.875,49.875,
+50.75,49.875];
+var labels=[];for(var i=0;i<=30;i++)labels.push(i);
+
+new Chart(document.getElementById('stockChart'),{
+type:'line',
+data:{labels:labels,datasets:[{
+data:px,borderColor:'#002147',backgroundColor:'rgba(0,33,71,.07)',
+borderWidth:2,pointRadius:3.5,pointBackgroundColor:'#002147',fill:true,tension:0.3
+}]},
+options:{
+responsive:true,maintainAspectRatio:false,
+plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return '$'+c.parsed.y.toFixed(4)}}}},
+scales:{
+x:{title:{display:true,text:'Day'},ticks:{autoSkip:false,maxRotation:0,font:{size:10}}},
+y:{title:{display:true,text:'Price ($)'},min:47,max:51.5,ticks:{callback:function(v){return '$'+v.toFixed(2)}}}
+}
+}
+});
+
+var rows=[
+[0,'—','—','—','—',48.0000],
+[1,0.3745,'Increase',0.9507,'+0.8750',48.8750],
+[2,0.7320,'Decrease',0.5987,'−0.5000',48.3750],
+[3,0.1560,'Increase',0.1560,'+0.1250',48.5000],
+[4,0.0581,'Increase',0.8662,'+0.6250',49.1250],
+[5,0.6011,'Same','—','0',49.1250],
+[6,0.7081,'Decrease',0.0206,'−0.1250',49.0000],
+[7,0.9699,'Decrease',0.8324,'−0.7500',48.2500],
+[8,0.2123,'Increase',0.1818,'+0.1250',48.3750],
+[9,0.1834,'Increase',0.3042,'+0.1250',48.5000],
+[10,0.5248,'Same','—','0',48.5000],
+[11,0.4319,'Increase',0.2912,'+0.1250',48.6250],
+[12,0.6119,'Same','—','0',48.6250],
+[13,0.1395,'Increase',0.2921,'+0.1250',48.7500],
+[14,0.3664,'Increase',0.4561,'+0.2500',49.0000],
+[15,0.7852,'Decrease',0.1997,'−0.2500',48.7500],
+[16,0.5142,'Same','—','0',48.7500],
+[17,0.5924,'Same','—','0',48.7500],
+[18,0.0465,'Increase',0.6075,'+0.3750',49.1250],
+[19,0.1705,'Increase',0.0651,'+0.1250',49.2500],
+[20,0.9489,'Decrease',0.9656,'−1.0000',48.2500],
+[21,0.8084,'Decrease',0.3046,'−0.3750',47.8750],
+[22,0.0977,'Increase',0.6842,'+0.3750',48.2500],
+[23,0.4402,'Same','—','0',48.2500],
+[24,0.1220,'Increase',0.4952,'+0.2500',48.5000],
+[25,0.0344,'Increase',0.9093,'+0.7500',49.2500],
+[26,0.2588,'Increase',0.6625,'+0.3750',49.6250],
+[27,0.3117,'Increase',0.5201,'+0.2500',49.8750],
+[28,0.5467,'Same','—','0',49.8750],
+[29,0.1849,'Increase',0.9696,'+0.8750',50.7500],
+[30,0.7751,'Decrease',0.9395,'−0.8750',49.8750]
+];
+
+var tb=document.getElementById('sim-tbody');
+tb.innerHTML=rows.map(function(r){
+var dirCls=r[2]==='Increase'?' pos':r[2]==='Decrease'?' neg':'';
+var chStr=String(r[4]);
+var chCls=chStr.charAt(0)==='+'?' pos':(chStr.charAt(0)==='−'?' neg':'');
+return '<tr>'+
+'<td class="mono">'+r[0]+'</td>'+
+'<td class="mono">'+(r[1]==='—'?'—':r[1].toFixed(4))+'</td>'+
+'<td class="'+dirCls.trim()+'">'+r[2]+'</td>'+
+'<td class="mono">'+(r[3]==='—'?'—':r[3].toFixed(4))+'</td>'+
+'<td class="mono'+chCls+'">'+r[4]+'</td>'+
+'<td class="mono" style="font-weight:600">'+r[5].toFixed(4)+'</td></tr>';
+}).join('');
+})();
+
+/* ========== Q4 — Queueing Interactive ========== */
+function updateQ4(){
+var lam=parseFloat(document.getElementById('lam-sl').value);
+var mu=parseFloat(document.getElementById('mu-sl').value);
+document.getElementById('lam-out').textContent=lam.toFixed(1);
+document.getElementById('mu-out').textContent=mu.toFixed(1);
+
+var rho=lam/mu;
+var denom=1+rho+rho*rho;
+var p0=1/denom,p1=rho/denom,p2=rho*rho/denom;
+var L=p1+2*p2;
+var enter=(1-p2)*100;
+var turnAway=p2*100;
+
+// Bars
+var barsEl=document.getElementById('q4-bars');
+barsEl.innerHTML=[
+{lbl:'π₀ — Empty',pct:(p0*100),clr:'#002147'},
+{lbl:'π₁ — One customer',pct:(p1*100),clr:'#1a4b7a'},
+{lbl:'π₂ — Full (blocked)',pct:(p2*100),clr:'#c9a700'}
+].map(function(b){
+return '<div class="bar-row">'+
+'<div class="bar-lbl" style="min-width:140px;font-size:12px">'+b.lbl+'</div>'+
+'<div class="bar-track">'+
+'<div class="bar-fill" style="width:'+b.pct.toFixed(1)+'%;background:'+b.clr+'">'+
+(b.pct>10?'<span>'+b.pct.toFixed(1)+'%</span>':'')+
+'</div></div>'+
+'<div class="bar-val">'+b.pct.toFixed(1)+'%</div></div>';
+}).join('');
+
+// Stats
+document.getElementById('q4-stats').innerHTML=
+'<div class="stat"><div class="stat-val">'+rho.toFixed(4)+'</div><div class="stat-lbl">Traffic intensity ρ</div></div>'+
+'<div class="stat navy"><div class="stat-val">'+L.toFixed(4)+'</div><div class="stat-lbl">Avg customers L</div></div>'+
+'<div class="stat gold"><div class="stat-val">'+enter.toFixed(1)+'%</div><div class="stat-lbl">% customers entering</div></div>'+
+'<div class="stat"><div class="stat-val">'+turnAway.toFixed(1)+'%</div><div class="stat-lbl">% turned away (π₂)</div></div>';
+
+// Interpretation
+var interpEl=document.getElementById('q4-explain');
+var interpText='With λ = '+lam.toFixed(1)+' and μ = '+mu.toFixed(1)+', the system sees ρ = '+rho.toFixed(2)+'. ';
+if(p2>0.35){
+interpText+='At this traffic level, more than 1 in 3 customers is turned away — adding a second waiting seat would significantly improve throughput.';
+}else{
+interpText+='The shop is handling demand reasonably well. Blocking is relatively low.';
+}
+interpEl.innerHTML='<div class="ex-label">Interpretation</div><p>'+interpText+'</p>';
+
+// Formula
+document.getElementById('q4-fml').innerHTML=
+'<span class="l">// Computed values for λ='+lam.toFixed(1)+', μ='+mu.toFixed(1)+', ρ='+rho.toFixed(4)+'</span>\n'+
+'π₀ = 1/'+denom.toFixed(4)+' = <span class="r">'+p0.toFixed(4)+'</span>\n'+
+'π₁ = '+rho.toFixed(4)+'/'+denom.toFixed(4)+' = <span class="r">'+p1.toFixed(4)+'</span>\n'+
+'π₂ = '+( rho*rho).toFixed(4)+'/'+denom.toFixed(4)+' = <span class="r">'+p2.toFixed(4)+'</span>\n'+
+'L  = 0·π₀ + 1·π₁ + 2·π₂ = <span class="r">'+L.toFixed(4)+'</span>\n'+
+'P(enter) = 1 − π₂ = <span class="r">'+((1-p2)).toFixed(4)+'</span>';
+
+// Answer
+document.getElementById('q4-answer').innerHTML=
+'<div class="a-label">Answer</div>'+
+'<p>For λ = '+lam.toFixed(1)+' and μ = '+mu.toFixed(1)+': π₀ = '+p0.toFixed(4)+', π₁ = '+p1.toFixed(4)+', π₂ = '+p2.toFixed(4)+'. Average customers in system L = '+L.toFixed(4)+'. '+enter.toFixed(1)+'% of arriving customers enter; '+turnAway.toFixed(1)+'% are turned away.</p>';
+}
+updateQ4();
+</script>
+</body>
+</html>
